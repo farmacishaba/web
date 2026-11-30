@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Ngjyrat e brandit (nga logoja). Ndryshohen vetëm këtu. */
+:root {
+  --brand-primary: #1670b5; /* blu, kontrast AA me tekst të bardhë */
+  --brand-primary-dark: #105a93;
+  --brand-primary-light: #e8f3fc;
+  --brand-primary-logo: #1b87d2;
+  --brand-secondary: #8ecb3b; /* jeshilja e logos: vetëm sfonde dhe dekor */
+  --brand-secondary-light: #f0f8e4;
+  --brand-accent: #567300; /* jeshile e errët, e lexueshme si tekst */
+  --brand-ink: #191f2b;
+  --brand-muted: #5b6475;
+  --brand-line: #e5e9f0;
+  --brand-surface: #f6f8fb;
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-light: var(--brand-primary-light);
+  --color-primary-logo: var(--brand-primary-logo);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-light: var(--brand-secondary-light);
+  --color-accent: var(--brand-accent);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-surface: var(--brand-surface);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: var(--brand-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
