@@ -170,5 +170,101 @@ await test("storage: admini ngarkon foto", () =>
 
 
 
-console.log(`
-${passed} teste kaluan.`);
+await test("katalogu: filtra, renditje, kategori me nënkategori, kërkim me ë/ç", async () => {
+  await db.exec(`insert into public.product_categories
+    select p.id, c.id from public.products p, public.categories c
+    where p.slug = 'krem-caj' and c.path = 'dermokozmetike/fytyra/serume'`);
+  await db.exec(`insert into public.products (name, slug, price, in_stock) values ('Shampo', 'shampo', 500, false)`);
+  const search = async (args) =>
+    (await as("anon", null, () => one(`select public.search_products(${args}) r`))).r;
+
+  assert.equal((await search("")).total, 2); // pa draft-in
+  assert.equal((await search("p_category := 'dermokozmetike'")).total, 1);
+  assert.equal((await search("p_category := 'dermo'")).total, 0);
+  for (const word of ["krem", "kremë çaj", "CAJ avene"]) {
+    assert.equal((await search(`p_query := '${word}'`)).total, 1, word);
+  }
+  assert.equal((await search("p_query := '%'")).total, 0); // pa shkronja speciale të LIKE
+  assert.equal((await search("p_in_stock := true")).total, 1);
+  assert.equal((await search("p_max := 600")).total, 1);
+  assert.equal((await search("p_brands := array['avene']")).total, 1);
+  assert.equal((await search("p_sort := 'price_asc'")).items[0].slug, "shampo");
+  assert.equal((await search("p_sort := 'price_desc'")).items[0].slug, "krem-caj");
+  const paged = await search("p_limit := 1, p_offset := 1");
+  assert.deepEqual([paged.total, paged.items.length], [2, 1]);
+
+  const detail = await as("anon", null, () => one("select public.get_product('krem-caj') r"));
+  assert.equal(detail.r.categoryPath, "dermokozmetike/fytyra/serume");
+  assert.equal(detail.r.isPharmacy, false);
+  const draft = await as("anon", null, () => one("select public.get_product('draft') r"));
+  assert.equal(draft.r, null);
+});
+
+await test("porosia: çmimet nga databaza, gjendja, totali, kufiri dhe të drejtat", async () => {
+  const product = await one("select id from public.products where slug = 'krem-caj'");
+  const out = await one("select id from public.products where slug = 'shampo'");
+  const draft = await one("select id from public.products where slug = 'draft'");
+  const order = (changes = {}) => JSON.stringify({
+    firstName: "Ana", lastName: "Hoxha", phone: "+355692222222", email: "",
+    method: "delivery", city: "Durrës", street: "Rr. 2", note: "",
+    items: [{ id: product.id, quantity: 1 }, { id: product.id, quantity: 1 }],
+    expectedTotal: 2700, ...changes,
+  });
+  const place = (changes, user = null) =>
+    as("service_role", null, async () =>
+      (await db.query("select public.place_order($1, $2) r", [order(changes), user])).rows[0].r);
+
+  await assert.rejects(place({ expectedTotal: 1 }), /PRICE/);
+  await assert.rejects(place({ items: [] }), /EMPTY/);
+  await assert.rejects(place({ items: [{ id: draft.id, quantity: 1 }] }), /MISSING/);
+  await assert.rejects(place({ items: [{ id: out.id, quantity: 1 }] }), /STOCK:Shampo/);
+  await as("authenticated", alice, () => db.query(
+    "insert into public.cart_items (product_id, quantity) values ($1, 2)", [product.id]));
+
+  const placed = await place({}, alice);
+  const saved = await one(`select * from public.orders where id = '${placed.id}'`);
+  assert.deepEqual([saved.subtotal, saved.shipping_fee, saved.total], [2400, 300, 2700]);
+  assert.equal(await count(`public.order_items where order_id = '${placed.id}' and quantity = 2`), 1);
+  assert.equal(await count("public.cart_items"), 0);
+
+  const pickup = await place({ method: "pickup", pickup: "golem", expectedTotal: 2400 });
+  const collected = await one(`select * from public.orders where id = '${pickup.id}'`);
+  assert.deepEqual([collected.shipping_fee, collected.city, collected.pickup_location], [0, null, "golem"]);
+
+  for (let i = 0; i < 3; i++) await place();
+  await assert.rejects(place(), /RATE/);
+
+  for (const role of ["anon", "authenticated"]) {
+    await assert.rejects(as(role, alice, () =>
+      db.query("select public.place_order($1, null)", [order()])), /permission denied/);
+  }
+});
+
+await test("admini: ruajtja e produktit, slug unik, lista dhe statistikat", async () => {
+  const category = await one("select id from public.categories where path = 'farmaci'");
+  const save = (changes, user = admin) => as("authenticated", user, async () =>
+    (await db.query("select public.save_product($1) r", [JSON.stringify({
+      name: "Aspirinë", slug: "aspirine", price: 300, oldPrice: "", images: [],
+      categoryIds: [category.id], ...changes,
+    })])).rows[0].r);
+
+  await assert.rejects(save({}, alice), /të drejta/);
+  const first = await save({});
+  const second = await save({});
+  assert.equal(await count("public.products where slug in ('aspirine', 'aspirine-2')"), 2);
+  await save({ id: first, price: 350, categoryIds: [] });
+  assert.equal(await count(`public.product_categories where product_id = '${first}'`), 0);
+  assert.equal(await count(`public.product_categories where product_id = '${second}'`), 1);
+
+  await as("authenticated", admin, async () => {
+    const list = (await one("select public.admin_products('aspirine') r")).r;
+    assert.equal(list.total, 2);
+    assert.equal((await one("select public.admin_products(null, 'hidden') r")).r.total, 1);
+    const stats = (await one("select public.admin_stats() r")).r;
+    assert.equal(stats.newToday, 6);
+    assert.ok(stats.totalToday > 0 && stats.totalMonth >= stats.totalToday);
+  });
+  await assert.rejects(as("anon", null, () => db.query("select public.admin_stats()")), /permission denied/);
+});
+
+console.log(`\n${passed} teste kaluan.`);

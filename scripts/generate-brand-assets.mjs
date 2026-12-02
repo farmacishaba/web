@@ -33,4 +33,10 @@ images.forEach((img, i) => {
   offset += img.length;
 });
 await writeFile("src/app/favicon.ico", Buffer.concat([header, ...images]));
-console.log("Favicon-at u gjeneruan.");
+// Fotoja për ndarje në Facebook dhe WhatsApp (1200×630)
+const logo = await sharp("public/logo.png").resize({ width: 960 }).toBuffer();
+await sharp({ create: { width: 1200, height: 630, channels: 4, background: "#ffffff" } })
+  .composite([{ input: logo, gravity: "centre" }])
+  .png()
+  .toFile("public/og.png");
+console.log("Favicon-at dhe og.png u gjeneruan.");

@@ -43,6 +43,14 @@ try {
   const brands = await count(visitor, "brands");
   report(brands > 0, `${brands} marka`);
 
+  for (const [fn, args, file] of [
+    ["search_products", { p_limit: 1 }, "0002_catalog.sql"],
+    ["admin_stats", {}, "0003_orders_admin.sql"],
+  ]) {
+    const { error: missingFunction } = await admin.rpc(fn, args);
+    report(!missingFunction, `supabase/migrations/${file}${missingFunction ? `: ${missingFunction.message}` : ""}`);
+  }
+
   const { data, error } = await admin
     .from("profiles")
     .select("email")

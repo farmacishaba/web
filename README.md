@@ -1,19 +1,8 @@
 # Farmaci Shaba (farmacishaba.al)
 
-Dyqan online për farmacinë me dy pika, Durrës dhe Golem. Next.js (App Router), TypeScript, Tailwind CSS, Supabase, Resend, Vercel. Kërkesat e plota: [master-prompt-farmaci-shaba.md](master-prompt-farmaci-shaba.md).
+Dyqan online për farmacinë me dy pika, Durrës dhe Golem. Next.js (App Router), TypeScript, Tailwind CSS, Supabase, Resend, Vercel. Kërkesat fillestare: [master-prompt-farmaci-shaba.md](master-prompt-farmaci-shaba.md).
 
-## Gjendja e fazave
-
-| Faza | Përmbajtja | Gjendja |
-|---|---|---|
-| 1 | Setup, tema, skema, RLS, seed | Gati |
-| 2 | Frontend publik | Në pritje |
-| 3 | Shporta, checkout, email-e | Në pritje |
-| 4 | Llogaria e klientit | Në pritje |
-| 5 | Paneli admin | Në pritje |
-| 6 | Faqet statike, SEO, kontrolli final | Në pritje |
-
-Ndryshim nga kërkesat: **nuk ka produkte demo**. Produktet shtohen nga paneli admin.
+Të gjashtë fazat janë ndërtuar. Ndryshim nga kërkesat: **nuk ka produkte demo**; produktet shtohen nga paneli admin.
 
 ## Nisja lokale
 
@@ -35,20 +24,46 @@ Site-i hapet te http://localhost:3000.
 
 ## Supabase
 
-1. Krijo një projekt te [supabase.com](https://supabase.com) (rajoni: Frankfurt).
-2. **SQL Editor**: ekzekuto [supabase/migrations/0001_schema.sql](supabase/migrations/0001_schema.sql), pastaj [supabase/seed.sql](supabase/seed.sql).
-3. **Project Settings → API Keys**: kopjo URL-në, çelësin publishable dhe çelësin secret te `.env.local`.
-4. **Authentication → Users → Add user**: email `farmacishaba@gmail.com`, një fjalëkalim i fortë, me opsionin *Auto Confirm User*.
-5. Në SQL Editor, jepi rolin admin:
+1. Krijo projektin te [supabase.com](https://supabase.com).
+2. **SQL Editor**: ekzekuto me radhë:
+   1. [supabase/migrations/0001_schema.sql](supabase/migrations/0001_schema.sql)
+   2. [supabase/seed.sql](supabase/seed.sql)
+   3. [supabase/migrations/0002_catalog.sql](supabase/migrations/0002_catalog.sql)
+   4. [supabase/migrations/0003_orders_admin.sql](supabase/migrations/0003_orders_admin.sql)
+3. **Project Settings → API Keys**: vendos URL-në, çelësin publishable dhe çelësin secret te `.env.local`.
+4. **Authentication → Users → Add user**: `farmacishaba@gmail.com`, fjalëkalim i fortë, *Auto Confirm User*.
+5. Jepi rolin admin (SQL Editor):
 
 ```sql
 select private.make_admin('farmacishaba@gmail.com');
 ```
 
 6. **Authentication → Sign In / Providers**: lëre të aktivizuar *Confirm email*.
-7. **Authentication → URL Configuration**: Site URL `https://farmacishaba.al`.
+7. **Authentication → URL Configuration**:
+   - Site URL: `https://farmacishaba.al`
+   - Redirect URLs: `https://farmacishaba.al/**` dhe `http://localhost:3000/**`
+8. **Authentication → Emails → Templates**: ngjit tekstet shqip nga [supabase/email-templates](supabase/email-templates).
+9. **Authentication → Emails → SMTP Settings**: email-et e integruara të Supabase kanë kufi shumë të vogël, ndaj lidh Resend: host `smtp.resend.com`, porta `465`, përdoruesi `resend`, fjalëkalimi është çelësi API i Resend, dërguesi `porosi@farmacishaba.al`.
+10. Kontrollo: `npm run db:check`.
 
-8. Kontrollo lidhjen: `npm run db:check`.
+### Hyrja me Google (opsionale)
+
+Aktivizo Google te **Authentication → Providers**, pastaj vendos `NEXT_PUBLIC_GOOGLE_LOGIN=1`.
+
+## Resend (email-et)
+
+1. Krijo llogari te [resend.com](https://resend.com).
+2. **Domains**: shto `farmacishaba.al` dhe vendos rekordet DNS që të jep.
+3. **API Keys**: krijo një çelës dhe vendose te `RESEND_API_KEY`.
+
+Pa `RESEND_API_KEY` porositë punojnë normalisht, por email-et nuk dërgohen dhe formulari i kontaktit i thotë vizitorit të shkruajë direkt.
+
+## Publikimi në Vercel
+
+1. Te [vercel.com](https://vercel.com): **Add New → Project** dhe zgjidh repo-n `farmacishaba/web`.
+2. **Para deploy-it të parë** shto variablat e mjedisit (tabela më poshtë). Pa to build-i dështon.
+3. **Settings → Domains**: shto `farmacishaba.al` dhe vendos rekordet DNS që të jep Vercel.
+4. Derisa domeni të lidhet, vendos `NEXT_PUBLIC_SITE_URL` dhe *Site URL* në Supabase te adresa `https://….vercel.app`. Pas lidhjes ndryshoji te domeni dhe bëj redeploy.
 
 ## Variablat e mjedisit
 
@@ -57,9 +72,37 @@ select private.make_admin('farmacishaba@gmail.com');
 | `NEXT_PUBLIC_SUPABASE_URL` | URL e projektit Supabase |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Çelësi publik |
 | `SUPABASE_SECRET_KEY` | Çelësi sekret, vetëm në server |
-| `RESEND_API_KEY` | Çelësi i Resend (faza 3) |
-| `EMAIL_FROM` | Dërguesi; domeni duhet verifikuar në Resend |
-| `NEXT_PUBLIC_SITE_URL` | `https://farmacishaba.al` në prodhim |
+| `RESEND_API_KEY` | Çelësi i Resend |
+| `EMAIL_FROM` | `Farmaci Shaba <porosi@farmacishaba.al>` |
+| `NEXT_PUBLIC_SITE_URL` | `https://farmacishaba.al` |
+| `NEXT_PUBLIC_GOOGLE_LOGIN` | `1` për butonin e Google (opsionale) |
+
+## Paneli admin (`/admin`)
+
+Hyr te `/hyr` me llogarinë admin.
+
+- **Porositë:** filtra sipas statusit, mënyrës, pikës dhe datës; ndryshimi i statusit; telefonata; printimi.
+- **Cilësimet:** transporti, email-i i njoftimeve, telefonat, adresat, oraret dhe sezoni i verës.
+- **Kategoritë, Markat, Artikujt:** shtim, ndryshim, fshirje. Seksioni i këshillave del në ballinë vetëm kur ka artikull të publikuar.
+
+Ndryshimet shfaqen në website brenda pak sekondash (rifresko faqen).
+
+### Si shtohen produktet
+
+**Një nga një:** *Produktet → Shto produkt*. Mjaftojnë emri dhe çmimi. Zgjidh kategoritë, që produkti të shfaqet te faqet e tyre. Fotot mund të shtohen më vonë.
+
+**Me CSV:** *Produktet → Import CSV → Shkarko shembullin*. Plotësoje në Excel dhe ruaje si **CSV UTF-8**.
+
+| Kolona | Shënim |
+|---|---|
+| `emri`, `cmimi` | të detyrueshme |
+| `marka` | krijohet vetë nëse s'ekziston |
+| `kategorite` | p.sh. `dermokozmetike/fytyra/serume`, disa të ndara me `\|` |
+| `cmimi_vjeter` | më i madh se çmimi; shfaq zbritjen |
+| `ne_gjendje`, `aktiv` | `po` ose `jo` |
+| `sku`, `barkodi`, `pershkrimi_shkurter`, `pershkrimi`, `perdorimi`, `perberesit`, `paralajmerime` | opsionale |
+
+Produkti me të njëjtin SKU (ose emër, kur s'ka SKU) përditësohet. Qelizat bosh nuk fshijnë të dhënat ekzistuese.
 
 ## Komandat
 
@@ -68,22 +111,44 @@ select private.make_admin('farmacishaba@gmail.com');
 | `npm run dev` | Serveri lokal |
 | `npm run build` | Build për prodhim |
 | `npm run lint` / `npm run typecheck` | Kontrolli i kodit |
+| `npm test` | Databaza dhe RLS, oraret, funksionet |
+| `npm run db:check` | Kontrollon lidhjen me Supabase |
 | `npm run db:seed-sql` | Rigjeneron `supabase/seed.sql` |
-| `npm run db:test` | Teston skemën, seed-in dhe RLS në një Postgres lokal |
-| `npm run brand:assets` | Rigjeneron favicon-at nga `public/logo-icon.svg` |
+| `npm run brand:assets` | Rigjeneron favicon-at dhe `og.png` |
+| `npm run mock:db` / `npm run mock:dev` | Provë lokale pa prekur Supabase-in |
+
+### Prova lokale me produkte (pa prekur Supabase-in)
+
+Në një terminal:
+
+```powershell
+npm run mock:db
+```
+
+Në një terminal tjetër:
+
+```powershell
+npm run mock:dev
+```
+
+Llogaritë e provës dhe fjalëkalimi janë në krye të [scripts/mock-supabase.mjs](scripts/mock-supabase.mjs). Pas provës fshij dosjen `.next`.
 
 ## Struktura
 
 ```
-src/config/business.ts   Të dhënat e biznesit (adresa, orare, telefona)
+src/config/business.ts   Të dhënat fillestare të biznesit
 src/app/globals.css      Ngjyrat e brandit
-src/app/                 Faqet
-src/lib/                 Formatimi i çmimeve, klientët Supabase
-supabase/                Migrimet dhe seed-i
-scripts/                 Seed, favicon, testet e databazës
-public/                  logo.png, logo-icon.svg
+src/app/(shop)/          Faqet publike dhe llogaria
+src/app/admin/           Paneli admin dhe veprimet e tij
+src/components/          Komponentët
+src/lib/                 Katalogu, porositë, email-et, oraret, SEO
+src/proxy.ts             Sesioni dhe mbrojtja e /llogaria dhe /admin
+supabase/                Migrimet, seed-i, tekstet e email-eve
+scripts/                 Seed, favicon, testet, Supabase i provës
 ```
 
-## Si shtohen produktet
+## Për t'u rishikuar para hapjes
 
-Nga `/admin` (faza 5): një nga një, ose me import CSV.
+- Tekstet e faqeve statike (sidomos **Kthimet**: afati 14 ditë dhe përjashtimet; **Privatësia**; **Kushtet**) janë propozime, jo këshillë ligjore.
+- Telefonat, orari i dimrit në Golem dhe datat e sezonit të verës (tani 1 qershor – 30 shtator).
+- Fotoja e ballinës dhe fotot e 4 kategoritë kryesore (nga admini).

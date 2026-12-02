@@ -12,11 +12,17 @@
     "db:seed-sql": "node scripts/generate-seed.mjs",
     "db:test": "node scripts/test-db.mjs",
     "db:check": "node --env-file=.env.local scripts/check-supabase.mjs",
-    "brand:assets": "node scripts/generate-brand-assets.mjs"
+    "brand:assets": "node scripts/generate-brand-assets.mjs",
+    "test:hours": "node scripts/test-hours.mjs",
+    "mock:db": "node scripts/mock-supabase.mjs",
+    "mock:dev": "node scripts/mock-next.mjs",
+    "test:lib": "node scripts/test-lib.mjs",
+    "test": "npm run db:test && npm run test:hours && npm run test:lib"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

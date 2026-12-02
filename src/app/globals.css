@@ -2,10 +2,14 @@
 
 /* Ngjyrat e brandit (nga logoja). Ndryshohen vetëm këtu. */
 :root {
-  --brand-primary: #1670b5; /* blu, kontrast AA me tekst të bardhë */
-  --brand-primary-dark: #105a93;
-  --brand-primary-light: #e8f3fc;
-  --brand-primary-logo: #1b87d2;
+  /* Mente e hapur: sfond i butonave, badge-ve dhe seksioneve (me tekst të errët). */
+  --brand-primary: #c6e7c9;
+  --brand-primary-dark: #b2dcb6; /* mbi hover */
+  --brand-primary-light: #eef8ef;
+  --brand-primary-logo: #c6e7c9;
+  /* Jeshile e errët për tekst, linke, kufij dhe shenja (kontrast AA mbi të bardhën). */
+  --brand-primary-strong: #1c6e3d;
+  --brand-on-primary: #12391f;
   --brand-secondary: #8ecb3b; /* jeshilja e logos: vetëm sfonde dhe dekor */
   --brand-secondary-light: #f0f8e4;
   --brand-accent: #567300; /* jeshile e errët, e lexueshme si tekst */
@@ -20,6 +24,8 @@
   --color-primary-dark: var(--brand-primary-dark);
   --color-primary-light: var(--brand-primary-light);
   --color-primary-logo: var(--brand-primary-logo);
+  --color-primary-strong: var(--brand-primary-strong);
+  --color-on-primary: var(--brand-on-primary);
   --color-secondary: var(--brand-secondary);
   --color-secondary-light: var(--brand-secondary-light);
   --color-accent: var(--brand-accent);
@@ -36,6 +42,34 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--brand-primary-strong);
   outline-offset: 2px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 lg:px-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-muted;
+  }
+  .btn-outline {
+    @apply border border-primary-strong text-primary-strong hover:bg-primary-light;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm placeholder:text-muted focus:border-primary-strong focus:outline-none focus:ring-2 focus:ring-primary-light;
+  }
+  .section-title {
+    @apply text-xl font-semibold sm:text-2xl;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -325,6 +325,6 @@ insert into public.brands (name, slug, main_category_id, is_featured) values ('P
 insert into public.settings (key, value, is_public) values ('shipping_fee', '300'::jsonb, true) on conflict (key) do nothing;
 insert into public.settings (key, value, is_public) values ('order_notification_email', '"farmacishaba@gmail.com"'::jsonb, false) on conflict (key) do nothing;
 insert into public.settings (key, value, is_public) values ('contact', '{"email":"farmacishaba@gmail.com","phone":null,"social":{"facebook":null,"instagram":null}}'::jsonb, true) on conflict (key) do nothing;
-insert into public.settings (key, value, is_public) values ('locations', '{"durres":{"street":"Rruga Abaz Çelkupa","phone":null,"hours":{"open":"08:00","close":"21:00"},"summer":null},"golem":{"street":null,"phone":null,"hours":null,"summer":{"from":"06-01","to":"09-30","hours":{"open":"06:00","close":"01:00"}}}}'::jsonb, true) on conflict (key) do nothing;
+insert into public.settings (key, value, is_public) values ('locations', '{"durres":{"street":"Rruga Abaz Çelkupa","phone":null,"hours":{"open":"08:00","close":"21:00"},"summer":null},"golem":{"street":"Bulevardi i Pishave","phone":null,"hours":null,"summer":{"from":"06-01","to":"09-30","hours":{"open":"06:00","close":"01:00"}}}}'::jsonb, true) on conflict (key) do nothing;
 
 commit;

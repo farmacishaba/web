@@ -70,7 +70,7 @@ export const locations: Record<LocationId, PharmacyLocation> = {
     id: "golem",
     name: "Farmaci Shaba – Golem",
     city: "Golem",
-    street: null,
+    street: "Bulevardi i Pishave",
     phone: null,
     geo: { lat: 41.251902, lng: 19.521137 },
     mapsUrl: "https://maps.app.goo.gl/t3J3nErjazx6x9j98",

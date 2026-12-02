@@ -20,11 +20,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sq_AL",
     siteName: business.name,
+    images: ["/og.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1670b5",
+  themeColor: "#c6e7c9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
