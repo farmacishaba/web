@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js inlines NEXT_PUBLIC_* values into the browser bundle by design.
+  # The Supabase publishable key is meant to be public (access is enforced by RLS),
+  # so exclude it from secret scanning. SUPABASE_SECRET_KEY stays scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_URL"
