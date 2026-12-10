@@ -110,7 +110,7 @@ function Hero() {
         <div className="grid items-center gap-6 px-6 py-10 sm:px-10 lg:grid-cols-[3fr_2fr] lg:py-16">
           <div>
             <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-              Farmacia jote në Durrës dhe Golem
+              Farmacia juaj online
             </h1>
             <p className="mt-4 max-w-lg text-muted sm:text-lg">
               Porosit online, paguaj në dorëzim ose tërhiqe në farmaci

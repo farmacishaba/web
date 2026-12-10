@@ -71,14 +71,14 @@ export function SearchBox({ categories = [], autoFocus }: Props) {
       <form
         role="search"
         onSubmit={submit}
-        className="flex items-center rounded-full border border-line bg-white p-1 focus-within:border-primary-strong"
+        className="flex items-center rounded-full border border-line bg-white p-1 focus-within:border-primary-strong focus-within:ring-2 focus-within:ring-primary-light"
       >
         {categories.length > 0 && (
           <select
             aria-label="Kategoria"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="max-w-40 shrink-0 cursor-pointer truncate border-r border-line bg-transparent py-1.5 pl-3 pr-1 text-sm text-muted"
+            className="max-w-40 shrink-0 cursor-pointer truncate rounded-full border-r border-line bg-transparent py-1.5 pl-3 pr-1 text-sm text-muted outline-none focus-visible:bg-primary-light focus-visible:outline-none"
           >
             <option value="">Të gjitha</option>
             {categories.map((c) => (
