@@ -17,6 +17,7 @@ const examples: CsvProduct[] = [
     perberesit: "",
     paralajmerime: "Vetëm për përdorim të jashtëm.",
     aktiv: "jo",
+    foto: "",
   },
 ];
 

@@ -6,7 +6,7 @@ import { saveBrand, saveCategory, savePost, saveSettings } from "@/app/admin/act
 import type { StoreSettings } from "@/lib/settings";
 import type { FormState } from "@/lib/validation";
 import { Input, Message, Submit, Textarea } from "../ui/form";
-import { ImageUpload } from "./image-upload";
+import { ImageLinks } from "./image-links";
 
 /** `onSubmit` e mban formularin të plotësuar kur serveri kthen gabim. */
 function useForm(save: (state: FormState, data: FormData) => Promise<FormState>) {
@@ -58,7 +58,7 @@ export function CategoryForm({
       </label>
       <Input label="Renditja" name="sortOrder" type="number" defaultValue={category.sortOrder} hint="Numri më i vogël shfaqet i pari." />
       <Textarea label="Përshkrimi (SEO)" name="description" rows={3} maxLength={500} defaultValue={category.description} />
-      <ImageUpload name="image" initial={category.image ? [category.image] : []} folder="kategorite" label="Foto (përdoret për kategoritë kryesore në ballinë)" />
+      <ImageLinks name="image" initial={category.image ? [category.image] : []} label="Linku i fotos (për kategoritë kryesore në ballinë)" />
       <Actions {...form} back="/admin/kategorite" />
     </form>
   );
@@ -89,7 +89,7 @@ export function BrandForm({
         <input type="checkbox" name="isFeatured" defaultChecked={brand.isFeatured} className="size-4 accent-primary-strong" />
         Shfaqe në ballinë
       </label>
-      <ImageUpload name="image" initial={brand.image ? [brand.image] : []} folder="markat" label="Logoja" />
+      <ImageLinks name="image" initial={brand.image ? [brand.image] : []} label="Linku i logos" />
       <Actions {...form} back="/admin/markat" />
     </form>
   );
@@ -111,7 +111,7 @@ export function PostForm({
       <Input label="Titulli" name="title" required defaultValue={post.title} error={form.errors.title} />
       <Textarea label="Përmbledhja" name="excerpt" rows={2} maxLength={300} defaultValue={post.excerpt} />
       <Textarea label="Përmbajtja" name="content" rows={14} defaultValue={post.content} error={form.errors.content} />
-      <ImageUpload name="image" initial={post.image ? [post.image] : []} folder="artikujt" label="Foto" />
+      <ImageLinks name="image" initial={post.image ? [post.image] : []} label="Linku i fotos" />
       <label className="flex items-center gap-2 text-sm font-medium">
         <input type="checkbox" name="published" defaultChecked={post.published} className="size-4 accent-primary-strong" />
         Publikuar (pa shenjë = draft)

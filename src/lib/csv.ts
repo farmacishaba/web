@@ -41,7 +41,7 @@ export function parseCsv(input: string) {
 export const productColumns = [
   "emri", "marka", "kategorite", "cmimi", "cmimi_vjeter", "ne_gjendje", "sku",
   "barkodi", "pershkrimi_shkurter", "pershkrimi", "perdorimi", "perberesit",
-  "paralajmerime", "aktiv",
+  "paralajmerime", "aktiv", "foto",
 ] as const;
 
 export type CsvProduct = Partial<Record<(typeof productColumns)[number], string>>;

@@ -9,9 +9,11 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
     // Vetëm për Supabase-in e provës në kompjuterin tuaj.
     dangerouslyAllowLocalIP: !!supabase?.startsWith("http://localhost:"),
-    remotePatterns: supabase
-      ? [new URL("/storage/v1/object/public/**", supabase)]
-      : [],
+    // Linket e fotove që vendos admini (shih src/lib/images.ts).
+    remotePatterns: [
+      new URL("https://res.cloudinary.com/**"),
+      ...(supabase ? [new URL("/storage/v1/object/public/**", supabase)] : []),
+    ],
   },
   cacheComponents: true,
   partialPrefetching: true,

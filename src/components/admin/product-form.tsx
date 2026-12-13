@@ -6,7 +6,7 @@ import { saveProduct } from "@/app/admin/actions/products";
 import { normalizeText, slugify } from "@/lib/format";
 import type { CategoryNode } from "@/lib/types";
 import { Input, Message, Submit, Textarea } from "../ui/form";
-import { ImageUpload } from "./image-upload";
+import { ImageLinks } from "./image-links";
 
 export type ProductFormValues = {
   id: string;
@@ -84,7 +84,7 @@ export function ProductForm({
         </Card>
 
         <Card title="Fotot">
-          <ImageUpload name="images" initial={product.images} folder="produktet" multiple label="Fotoja e parë është kryesorja. Produkti mund të ruhet edhe pa foto." />
+          <ImageLinks name="images" initial={product.images} multiple label="Linket e fotove. E para është kryesorja; produkti mund të ruhet edhe pa foto." />
         </Card>
 
         <Card title="Përshkrimet">

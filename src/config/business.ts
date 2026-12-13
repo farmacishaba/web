@@ -38,8 +38,8 @@ export type PharmacyLocation = {
 
 export const business = {
   name: "Farmaci Shaba",
-  domain: "farmacishaba.al",
-  url: "https://farmacishaba.al",
+  domain: "farmacishaba.com",
+  url: "https://www.farmacishaba.com",
   description:
     "Farmacia juaj në Durrës dhe Golem: dermokozmetikë, produkte për nënën dhe fëmijën, suplemente dhe produkte farmaceutike pa recetë.",
   email: "farmacishaba@gmail.com",

@@ -82,11 +82,17 @@ function destination(order: Order, locations: PharmacyLocation[]) {
   )}<br>${describeHours(location).map(escapeHtml).join("<br>")}</p>`;
 }
 
-export function customerEmail(order: Order, locations: PharmacyLocation[]): Email {
+export function customerEmail(
+  order: Order,
+  locations: PharmacyLocation[],
+  replyTo: string,
+): Email {
   const payment =
     order.delivery_method === "delivery" ? "cash në dorëzim" : "cash në farmaci";
   return {
     to: order.email!,
+    // Adresa porosi@… vetëm dërgon; përgjigjet shkojnë te email-i i farmacisë.
+    replyTo,
     subject: `Porosia ${order.order_number} u regjistrua`,
     html: layout(
       `Faleminderit, ${escapeHtml(order.first_name)}!`,

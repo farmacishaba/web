@@ -17,7 +17,8 @@
     "mock:db": "node scripts/mock-supabase.mjs",
     "mock:dev": "node scripts/mock-next.mjs",
     "test:lib": "node scripts/test-lib.mjs",
-    "test": "npm run db:test && npm run test:hours && npm run test:lib"
+    "test": "npm run db:test && npm run test:hours && npm run test:lib",
+    "email:test": "node --env-file=.env.local scripts/test-email.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

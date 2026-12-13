@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { parsePrice, parseYesNo, type CsvProduct } from "@/lib/csv";
 import { slugify } from "@/lib/format";
+import { imageLinkHelp, isImageLink } from "@/lib/images";
 import { field, formValues, type FormState } from "@/lib/validation";
 
 function changed() {
@@ -35,6 +36,8 @@ export async function saveProduct(_: FormState, data: FormData): Promise<FormSta
   if (Object.keys(errors).length) {
     return { errors, values, message: "Kontrolloni fushat e shënuara." };
   }
+  const images = data.getAll("images").filter((v) => typeof v === "string");
+  if (!images.every(isImageLink)) return { values, message: imageLinkHelp };
 
   const { error } = await supabase.rpc("save_product", {
     p: {
@@ -53,7 +56,7 @@ export async function saveProduct(_: FormState, data: FormData): Promise<FormSta
       usage: field(data, "usage", 10000),
       ingredients: field(data, "ingredients", 10000),
       warnings: field(data, "warnings", 10000),
-      images: data.getAll("images").filter((v) => typeof v === "string").slice(0, 12),
+      images: images.slice(0, 12),
       categoryIds: data.getAll("categoryIds").filter((v) => typeof v === "string"),
     },
   });
@@ -153,6 +156,12 @@ export async function importProducts(
       continue;
     }
 
+    const photos = (row.foto ?? "").split(/[\s|]+/).filter(Boolean);
+    if (!photos.every(isImageLink)) {
+      fail("Kolona “foto” pranon vetëm linke Cloudinary (https://res.cloudinary.com/…).");
+      continue;
+    }
+
     const sku = row.sku?.trim() ?? "";
     const { data: existing } = await supabase
       .from("products")
@@ -209,7 +218,7 @@ export async function importProducts(
         usage: keep(row.perdorimi, existing?.usage),
         ingredients: keep(row.perberesit, existing?.ingredients),
         warnings: keep(row.paralajmerime, existing?.warnings),
-        images: existing?.images ?? [],
+        images: photos.length ? photos.slice(0, 12) : (existing?.images ?? []),
         categoryIds,
       },
     });

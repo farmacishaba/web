@@ -4,7 +4,14 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { slugify } from "@/lib/format";
+import { imageLinkHelp, isImageLink } from "@/lib/images";
 import { field, formValues, isEmail, type FormState } from "@/lib/validation";
+
+/** Kthen true kur është vendosur një link që faqja s'mund ta hapë. */
+const badImage = (data: FormData) => {
+  const url = field(data, "image", 600);
+  return !!url && !isImageLink(url);
+};
 
 function changed(tag: "catalog" | "posts" | "settings") {
   updateTag(tag);
@@ -16,6 +23,7 @@ const duplicate = (code: string | undefined) => code === "23505";
 export async function saveCategory(_: FormState, data: FormData): Promise<FormState> {
   const { supabase } = await requireAdmin();
   const values = formValues(data);
+  if (badImage(data)) return { values, message: imageLinkHelp };
   const id = field(data, "id", 36);
   const name = field(data, "name", 100);
   const slug = slugify(field(data, "slug", 100) || name);
@@ -59,6 +67,7 @@ export async function deleteCategory(data: FormData) {
 export async function saveBrand(_: FormState, data: FormData): Promise<FormState> {
   const { supabase } = await requireAdmin();
   const values = formValues(data);
+  if (badImage(data)) return { values, message: imageLinkHelp };
   const id = field(data, "id", 36);
   const name = field(data, "name", 80);
   if (!slugify(name)) return { values, errors: { name: "Shkruani emrin." } };
@@ -94,6 +103,7 @@ export async function deleteBrand(data: FormData) {
 export async function savePost(_: FormState, data: FormData): Promise<FormState> {
   const { supabase } = await requireAdmin();
   const values = formValues(data);
+  if (badImage(data)) return { values, message: imageLinkHelp };
   const id = field(data, "id", 36);
   const title = field(data, "title", 200);
   const content = field(data, "content", 50000);

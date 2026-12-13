@@ -105,7 +105,7 @@ export async function placeOrder(_: FormState, data: FormData): Promise<FormStat
   after(async () => {
     const full = await getOrder(placed.id);
     if (!full) return;
-    const { locations } = await getSettings();
+    const { locations, email } = await getSettings();
     const { data: setting } = await createAdminClient()
       .from("settings")
       .select("value")
@@ -113,7 +113,7 @@ export async function placeOrder(_: FormState, data: FormData): Promise<FormStat
       .maybeSingle();
     const { business } = await import("@/config/business");
     await Promise.all([
-      full.email && sendEmail(customerEmail(full, locations)),
+      full.email && sendEmail(customerEmail(full, locations, email)),
       sendEmail(
         pharmacyEmail(full, locations, setting?.value || business.orderNotificationEmail),
       ),

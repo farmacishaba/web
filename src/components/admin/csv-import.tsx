@@ -61,8 +61,7 @@ export function CsvImport() {
           Ngarkoni një file <b>.csv</b>. Kolonat e detyrueshme: <code>emri</code> dhe{" "}
           <code>cmimi</code>. Kategoritë shkruhen si te adresa e faqes, p.sh.{" "}
           <code>dermokozmetike/fytyra/serume</code>, të ndara me <code>|</code>. Produkti me
-          të njëjtin SKU (ose emër, kur s&apos;ka SKU) përditësohet. Fotot shtohen më pas
-          te secili produkt.
+          të njëjtin SKU (ose emër, kur s&apos;ka SKU) përditësohet. Te kolona <code>foto</code> vendosen linket Cloudinary, të ndara me <code>|</code>.
         </p>
         {/* Shkarkim file-i, jo navigim mes faqeve. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

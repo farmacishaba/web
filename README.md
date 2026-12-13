@@ -1,4 +1,4 @@
-# Farmaci Shaba (farmacishaba.al)
+# Farmaci Shaba (farmacishaba.com)
 
 Dyqan online për farmacinë me dy pika, Durrës dhe Golem. Next.js (App Router), TypeScript, Tailwind CSS, Supabase, Resend, Vercel. Kërkesat fillestare: [master-prompt-farmaci-shaba.md](master-prompt-farmaci-shaba.md).
 
@@ -40,10 +40,10 @@ select private.make_admin('farmacishaba@gmail.com');
 
 6. **Authentication → Sign In / Providers**: lëre të aktivizuar *Confirm email*.
 7. **Authentication → URL Configuration**:
-   - Site URL: `https://farmacishaba.al`
-   - Redirect URLs: `https://farmacishaba.al/**` dhe `http://localhost:3000/**`
+   - Site URL: `https://www.farmacishaba.com`
+   - Redirect URLs: `https://www.farmacishaba.com/**` dhe `http://localhost:3000/**`
 8. **Authentication → Emails → Templates**: ngjit tekstet shqip nga [supabase/email-templates](supabase/email-templates).
-9. **Authentication → Emails → SMTP Settings**: email-et e integruara të Supabase kanë kufi shumë të vogël, ndaj lidh Resend: host `smtp.resend.com`, porta `465`, përdoruesi `resend`, fjalëkalimi është çelësi API i Resend, dërguesi `porosi@farmacishaba.al`.
+9. **Authentication → Emails → SMTP Settings**: email-et e integruara të Supabase kanë kufi shumë të vogël, ndaj lidh Resend: host `smtp.resend.com`, porta `465`, përdoruesi `resend`, fjalëkalimi është çelësi API i Resend, dërguesi `porosi@farmacishaba.com`.
 10. Kontrollo: `npm run db:check`.
 
 ### Hyrja me Google (opsionale)
@@ -53,7 +53,7 @@ Aktivizo Google te **Authentication → Providers**, pastaj vendos `NEXT_PUBLIC_
 ## Resend (email-et)
 
 1. Krijo llogari te [resend.com](https://resend.com).
-2. **Domains**: shto `farmacishaba.al` dhe vendos rekordet DNS që të jep.
+2. **Domains**: shto `farmacishaba.com` dhe vendos rekordet DNS që të jep.
 3. **API Keys**: krijo një çelës dhe vendose te `RESEND_API_KEY`.
 
 Pa `RESEND_API_KEY` porositë punojnë normalisht, por email-et nuk dërgohen dhe formulari i kontaktit i thotë vizitorit të shkruajë direkt.
@@ -62,7 +62,7 @@ Pa `RESEND_API_KEY` porositë punojnë normalisht, por email-et nuk dërgohen dh
 
 1. Te [vercel.com](https://vercel.com): **Add New → Project** dhe zgjidh repo-n `farmacishaba/web`.
 2. **Para deploy-it të parë** shto variablat e mjedisit (tabela më poshtë). Pa to build-i dështon.
-3. **Settings → Domains**: shto `farmacishaba.al` dhe vendos rekordet DNS që të jep Vercel.
+3. **Settings → Domains**: shto `farmacishaba.com` dhe vendos rekordet DNS që të jep Vercel.
 4. Derisa domeni të lidhet, vendos `NEXT_PUBLIC_SITE_URL` dhe *Site URL* në Supabase te adresa `https://….vercel.app`. Pas lidhjes ndryshoji te domeni dhe bëj redeploy.
 
 ## Variablat e mjedisit
@@ -73,8 +73,8 @@ Pa `RESEND_API_KEY` porositë punojnë normalisht, por email-et nuk dërgohen dh
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Çelësi publik |
 | `SUPABASE_SECRET_KEY` | Çelësi sekret, vetëm në server |
 | `RESEND_API_KEY` | Çelësi i Resend |
-| `EMAIL_FROM` | `Farmaci Shaba <porosi@farmacishaba.al>` |
-| `NEXT_PUBLIC_SITE_URL` | `https://farmacishaba.al` |
+| `EMAIL_FROM` | `Farmaci Shaba <porosi@farmacishaba.com>` |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.farmacishaba.com` |
 | `NEXT_PUBLIC_GOOGLE_LOGIN` | `1` për butonin e Google (opsionale) |
 
 ## Paneli admin (`/admin`)
@@ -89,7 +89,7 @@ Ndryshimet shfaqen në website brenda pak sekondash (rifresko faqen).
 
 ### Si shtohen produktet
 
-**Një nga një:** *Produktet → Shto produkt*. Mjaftojnë emri dhe çmimi. Zgjidh kategoritë, që produkti të shfaqet te faqet e tyre. Fotot mund të shtohen më vonë.
+**Një nga një:** *Produktet → Shto produkt*. Mjaftojnë emri dhe çmimi. Zgjidh kategoritë, që produkti të shfaqet te faqet e tyre. Fotot vendosen me link Cloudinary (*Copy URL*) dhe mund të shtohen më vonë.
 
 **Me CSV:** *Produktet → Import CSV → Shkarko shembullin*. Plotësoje në Excel dhe ruaje si **CSV UTF-8**.
 
@@ -100,6 +100,7 @@ Ndryshimet shfaqen në website brenda pak sekondash (rifresko faqen).
 | `kategorite` | p.sh. `dermokozmetike/fytyra/serume`, disa të ndara me `\|` |
 | `cmimi_vjeter` | më i madh se çmimi; shfaq zbritjen |
 | `ne_gjendje`, `aktiv` | `po` ose `jo` |
+| `foto` | linke Cloudinary, të ndara me `\|` |
 | `sku`, `barkodi`, `pershkrimi_shkurter`, `pershkrimi`, `perdorimi`, `perberesit`, `paralajmerime` | opsionale |
 
 Produkti me të njëjtin SKU (ose emër, kur s'ka SKU) përditësohet. Qelizat bosh nuk fshijnë të dhënat ekzistuese.
@@ -113,6 +114,7 @@ Produkti me të njëjtin SKU (ose emër, kur s'ka SKU) përditësohet. Qelizat b
 | `npm run lint` / `npm run typecheck` | Kontrolli i kodit |
 | `npm test` | Databaza dhe RLS, oraret, funksionet |
 | `npm run db:check` | Kontrollon lidhjen me Supabase |
+| `npm run email:test` | Dërgon një email prove me Resend |
 | `npm run db:seed-sql` | Rigjeneron `supabase/seed.sql` |
 | `npm run brand:assets` | Rigjeneron favicon-at dhe `og.png` |
 | `npm run mock:db` / `npm run mock:dev` | Provë lokale pa prekur Supabase-in |
