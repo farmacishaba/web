@@ -5,7 +5,6 @@ import type {
   Brand,
   Category,
   CategoryNode,
-  Post,
   ProductDetail,
   ProductQuery,
   ProductResults,
@@ -123,48 +122,4 @@ export async function getProduct(slug: string): Promise<ProductDetail | null> {
   if (error) logError("produkti", error);
 
   return (data as ProductDetail | null) ?? null;
-}
-
-const toPost = (row: Record<string, string | null>): Post => ({
-  id: row.id!,
-  title: row.title!,
-  slug: row.slug!,
-  excerpt: row.excerpt,
-  content: row.content ?? "",
-  imageUrl: row.image_url,
-  publishedAt: row.published_at,
-});
-
-const postColumns = "id, title, slug, excerpt, content, image_url, published_at";
-
-export async function getLatestPosts(limit = 3): Promise<Post[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("posts");
-
-  const { data, error } = await createPublicClient()
-    .from("posts")
-    .select(postColumns)
-    .eq("published", true)
-    .order("published_at", { ascending: false })
-    .limit(limit);
-  if (error) logError("artikujt", error);
-
-  return (data ?? []).map(toPost);
-}
-
-export async function getPost(slug: string): Promise<Post | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("posts");
-
-  const { data, error } = await createPublicClient()
-    .from("posts")
-    .select(postColumns)
-    .eq("published", true)
-    .eq("slug", slug)
-    .limit(1);
-  if (error) logError("artikulli", error);
-
-  return data?.[0] ? toPost(data[0]) : null;
 }

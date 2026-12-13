@@ -13,7 +13,7 @@ const badImage = (data: FormData) => {
   return !!url && !isImageLink(url);
 };
 
-function changed(tag: "catalog" | "posts" | "settings") {
+function changed(tag: "catalog" | "settings") {
   updateTag(tag);
   revalidatePath("/admin", "layout");
 }
@@ -98,51 +98,6 @@ export async function deleteBrand(data: FormData) {
   if (error) throw new Error(error.message);
   changed("catalog");
   redirect("/admin/markat");
-}
-
-export async function savePost(_: FormState, data: FormData): Promise<FormState> {
-  const { supabase } = await requireAdmin();
-  const values = formValues(data);
-  if (badImage(data)) return { values, message: imageLinkHelp };
-  const id = field(data, "id", 36);
-  const title = field(data, "title", 200);
-  const content = field(data, "content", 50000);
-  const published = data.get("published") === "on";
-
-  const errors: Record<string, string> = {};
-  if (!slugify(title)) errors.title = "Shkruani titullin.";
-  if (published && !content) errors.content = "Artikulli i publikuar duhet të ketë përmbajtje.";
-  if (Object.keys(errors).length) return { errors, values };
-
-  const row = {
-    title,
-    excerpt: field(data, "excerpt", 300) || null,
-    content,
-    image_url: field(data, "image", 500) || null,
-    published,
-    published_at: published
-      ? field(data, "publishedAt", 40) || new Date().toISOString()
-      : null,
-  };
-  let { error } = id
-    ? await supabase.from("posts").update(row).eq("id", id)
-    : await supabase.from("posts").insert({ ...row, slug: slugify(title) });
-  if (!id && duplicate(error?.code)) {
-    ({ error } = await supabase
-      .from("posts")
-      .insert({ ...row, slug: `${slugify(title)}-${Date.now().toString(36)}` }));
-  }
-  if (error) return { values, message: `Ruajtja dështoi: ${error.message}` };
-  changed("posts");
-  redirect("/admin/artikujt");
-}
-
-export async function deletePost(data: FormData) {
-  const { supabase } = await requireAdmin();
-  const { error } = await supabase.from("posts").delete().eq("id", field(data, "id", 36));
-  if (error) throw new Error(error.message);
-  changed("posts");
-  redirect("/admin/artikujt");
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;

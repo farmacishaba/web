@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
-import { getBrands, getCategories, getLatestPosts } from "@/lib/catalog";
+import { getBrands, getCategories } from "@/lib/catalog";
 import { absolute } from "@/lib/seo";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -32,11 +32,10 @@ async function productEntries() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categories, brands, products, posts] = await Promise.all([
+  const [categories, brands, products] = await Promise.all([
     getCategories(),
     getBrands(),
     productEntries(),
-    getLatestPosts(500),
   ]);
 
   return [
@@ -47,6 +46,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absolute(`/produkt/${p.slug}`),
       lastModified: p.updated_at,
     })),
-    ...posts.map((p) => ({ url: absolute(`/keshilla/${p.slug}`) })),
   ];
 }

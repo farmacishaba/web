@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, type FormEvent } from "react";
-import { saveBrand, saveCategory, savePost, saveSettings } from "@/app/admin/actions/content";
+import { saveBrand, saveCategory, saveSettings } from "@/app/admin/actions/content";
 import type { StoreSettings } from "@/lib/settings";
 import type { FormState } from "@/lib/validation";
 import { Input, Message, Submit, Textarea } from "../ui/form";
@@ -91,32 +91,6 @@ export function BrandForm({
       </label>
       <ImageLinks name="image" initial={brand.image ? [brand.image] : []} label="Linku i logos" />
       <Actions {...form} back="/admin/markat" />
-    </form>
-  );
-}
-
-export function PostForm({
-  post,
-}: {
-  post: {
-    id: string; title: string; excerpt: string; content: string;
-    image: string; published: boolean; publishedAt: string;
-  };
-}) {
-  const form = useForm(savePost);
-  return (
-    <form onSubmit={form.onSubmit} className="max-w-3xl space-y-4 rounded-2xl border border-line bg-white p-5">
-      <input type="hidden" name="id" value={post.id} />
-      <input type="hidden" name="publishedAt" value={post.publishedAt} />
-      <Input label="Titulli" name="title" required defaultValue={post.title} error={form.errors.title} />
-      <Textarea label="Përmbledhja" name="excerpt" rows={2} maxLength={300} defaultValue={post.excerpt} />
-      <Textarea label="Përmbajtja" name="content" rows={14} defaultValue={post.content} error={form.errors.content} />
-      <ImageLinks name="image" initial={post.image ? [post.image] : []} label="Linku i fotos" />
-      <label className="flex items-center gap-2 text-sm font-medium">
-        <input type="checkbox" name="published" defaultChecked={post.published} className="size-4 accent-primary-strong" />
-        Publikuar (pa shenjë = draft)
-      </label>
-      <Actions {...form} back="/admin/artikujt" />
     </form>
   );
 }

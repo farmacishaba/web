@@ -11,7 +11,7 @@ import { ProductCard } from "@/components/product/product-card";
 import { Carousel, carouselItem } from "@/components/product/product-carousel";
 import { BusinessSchema } from "@/components/seo/business-schema";
 import { business } from "@/config/business";
-import { getBrands, getCategories, getLatestPosts, searchProducts } from "@/lib/catalog";
+import { getBrands, getCategories, searchProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { categoryHref } from "@/lib/menu";
 import { getSettings } from "@/lib/settings";
@@ -22,12 +22,11 @@ import { getSettings } from "@/lib/settings";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-  const [settings, categories, newest, brands, posts] = await Promise.all([
+  const [settings, categories, newest, brands] = await Promise.all([
     getSettings(),
     getCategories(),
     searchProducts({ sort: "newest", limit: 12 }),
     getBrands(),
-    getLatestPosts(3),
   ]);
 
   return (
@@ -61,31 +60,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      {posts.length > 0 && (
-        <section className="container-page">
-          <SectionHeader title="Këshilla & Informacion" />
-          <ul className="grid gap-4 md:grid-cols-3">
-            {posts.map((post) => (
-              <li key={post.id}>
-                <Link href={`/keshilla/${post.slug}`} className="group block h-full overflow-hidden rounded-2xl border border-line">
-                  {post.imageUrl && (
-                    <span className="relative block aspect-[16/9]">
-                      <Image src={post.imageUrl} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                    </span>
-                  )}
-                  <span className="block p-4">
-                    <span className="block font-semibold group-hover:text-primary-strong">{post.title}</span>
-                    {post.excerpt && (
-                      <span className="mt-1 line-clamp-3 block text-sm text-muted">{post.excerpt}</span>
-                    )}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

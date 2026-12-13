@@ -67,13 +67,3 @@ export type ProductResults = {
   minPrice: number | null;
   maxPrice: number | null;
 };
-
-export type Post = {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
-  content: string;
-  imageUrl: string | null;
-  publishedAt: string | null;
-};

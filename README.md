@@ -83,7 +83,7 @@ Hyr te `/hyr` me llogarinë admin.
 
 - **Porositë:** filtra sipas statusit, mënyrës, pikës dhe datës; ndryshimi i statusit; telefonata; printimi.
 - **Cilësimet:** transporti, email-i i njoftimeve, telefonat, adresat, oraret dhe sezoni i verës.
-- **Kategoritë, Markat, Artikujt:** shtim, ndryshim, fshirje. Seksioni i këshillave del në ballinë vetëm kur ka artikull të publikuar.
+- **Kategoritë, Markat:** shtim, ndryshim, fshirje.
 
 Ndryshimet shfaqen në website brenda pak sekondash (rifresko faqen).
 
