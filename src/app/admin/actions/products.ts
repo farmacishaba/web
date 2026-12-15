@@ -39,12 +39,29 @@ export async function saveProduct(_: FormState, data: FormData): Promise<FormSta
   const images = data.getAll("images").filter((v) => typeof v === "string");
   if (!images.every(isImageLink)) return { values, message: imageLinkHelp };
 
+  // Marka shkruhet me emër; nëse s'ekziston, krijohet.
+  let brandId = field(data, "brandId", 36);
+  const brandName = field(data, "brandName", 80);
+  if (brandName && slugify(brandName)) {
+    const { data: found } = await supabase.from("brands").select("id").eq("slug", slugify(brandName)).maybeSingle();
+    if (found) brandId = found.id;
+    else {
+      const { data: created, error } = await supabase
+        .from("brands")
+        .insert({ name: brandName, slug: slugify(brandName) })
+        .select("id")
+        .single();
+      if (error) return { values, message: `Marka nuk u krijua: ${error.message}` };
+      brandId = created.id;
+    }
+  } else if (data.has("brandName")) brandId = "";
+
   const { error } = await supabase.rpc("save_product", {
     p: {
       id,
       name,
       slug: slugify(field(data, "slug", 200)) || slugify(name),
-      brandId: field(data, "brandId", 36),
+      brandId,
       price,
       oldPrice,
       inStock: data.get("inStock") === "on",
@@ -57,7 +74,7 @@ export async function saveProduct(_: FormState, data: FormData): Promise<FormSta
       ingredients: field(data, "ingredients", 10000),
       warnings: field(data, "warnings", 10000),
       images: images.slice(0, 12),
-      categoryIds: data.getAll("categoryIds").filter((v) => typeof v === "string"),
+      categoryIds: [...new Set(data.getAll("categoryIds").filter((v) => typeof v === "string"))],
     },
   });
   if (error) return { values, message: saveError(error.message) };
