@@ -22,6 +22,18 @@ async function Copyright() {
   return (
     <p>
       © {new Date().getFullYear()} {business.name}. Të gjitha të drejtat e rezervuara.
+      <span className="mx-2" aria-hidden>·</span>
+      <span className="whitespace-nowrap">
+        Website u krijua nga{" "}
+        <a
+          href="https://www.webgreal.com"
+          target="_blank"
+          rel="noopener"
+          className="font-medium text-primary-strong hover:underline"
+        >
+          webgreal.com
+        </a>
+      </span>
     </p>
   );
 }
