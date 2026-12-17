@@ -5,7 +5,7 @@ import { adminCategories } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/auth";
 import { DEFAULT_HERO, defaultCategoryPhotos, type HomeCard } from "@/lib/home";
 
-export const metadata: Metadata = { title: "Faqja kryesore" };
+export const metadata: Metadata = { title: "Faqja Kryesore" };
 
 export default async function HomeSettingsPage() {
   const { supabase } = await requireAdmin();
@@ -34,12 +34,12 @@ export default async function HomeSettingsPage() {
 
   return (
     <>
-      <PageHeader title="Faqja kryesore" />
+      <PageHeader title="Faqja Kryesore" />
 
       <section className="mb-10">
         <h2 className="mb-1 text-lg font-semibold">Banneri</h2>
         <p className="mb-4 max-w-2xl text-sm text-muted">
-          Fotoja ose videoja e madhe në krye të ballinës. Teksti dhe butonat mbeten sipër saj.
+          Fotoja ose videoja e madhe në krye të Faqes Kryesore. Teksti dhe butonat mbeten sipër saj.
         </p>
         <HeroForm initial={hero} />
       </section>

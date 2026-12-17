@@ -29,7 +29,7 @@ export default async function BrandsPage() {
                 </span>
               </span>
               {brand.is_featured && (
-                <span className="rounded-full bg-primary-light px-2 py-0.5 text-xs text-primary-strong">Në ballinë</span>
+                <span className="rounded-full bg-primary-light px-2 py-0.5 text-xs text-primary-strong">Në Faqen Kryesore</span>
               )}
             </Link>
           </li>

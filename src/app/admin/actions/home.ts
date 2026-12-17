@@ -22,7 +22,7 @@ export async function saveHero(_: FormState, data: FormData): Promise<FormState>
     .upsert({ key: "hero", value: { url }, is_public: true });
   if (error) return { message: `Ruajtja dështoi: ${error.message}` };
   changed();
-  return { ok: true, message: "Banneri u ruajt. Rifreskoni ballinën për ta parë." };
+  return { ok: true, message: "Banneri u ruajt. Rifreskoni Faqen Kryesore për ta parë." };
 }
 
 /** Kartat e "Kategoritë kryesore": cilat kategori, me çfarë emri dhe foto, në çfarë radhe. */
@@ -56,7 +56,7 @@ export async function saveHomeCards(_: FormState, data: FormData): Promise<FormS
     .upsert({ key: "home_categories", value: cards, is_public: true });
   if (error) return { message: `Ruajtja dështoi: ${error.message}` };
   changed();
-  return { ok: true, message: "U ruajt. Rifreskoni ballinën për ta parë." };
+  return { ok: true, message: "U ruajt. Rifreskoni Faqen Kryesore për ta parë." };
 }
 
 /** Kthen kartat si në fillim: 4 kategoritë kryesore. */

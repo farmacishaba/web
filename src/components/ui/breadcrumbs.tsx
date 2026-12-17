@@ -7,7 +7,7 @@ import { JsonLd } from "../seo/json-ld";
 export type Crumb = { name: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all: Crumb[] = [{ name: "Ballina", href: "/" }, ...items];
+  const all: Crumb[] = [{ name: "Faqja Kryesore", href: "/" }, ...items];
   return (
     <nav aria-label="Vendndodhja" className="py-3 text-xs text-muted">
       <JsonLd

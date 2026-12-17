@@ -11,7 +11,7 @@ const links = [
   ["/admin/porosite", "Porositë", ShoppingBag],
   ["/admin/produktet", "Produktet", Package],
   ["/admin/kategorite", "Kategoritë", FolderTree],
-  ["/admin/ballina", "Faqja kryesore", House],
+  ["/admin/ballina", "Faqja Kryesore", House],
   ["/admin/markat", "Markat", Tag],
   ["/admin/cilesimet", "Cilësimet", Settings],
 ] as const;

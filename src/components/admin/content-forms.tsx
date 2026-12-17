@@ -58,7 +58,7 @@ export function CategoryForm({
       </label>
       <Input label="Renditja" name="sortOrder" type="number" defaultValue={category.sortOrder} hint="Numri më i vogël shfaqet i pari." />
       <Textarea label="Përshkrimi (SEO)" name="description" rows={3} maxLength={500} defaultValue={category.description} />
-      <ImageLinks name="image" initial={category.image ? [category.image] : []} label="Linku i fotos (për kategoritë kryesore në ballinë)" />
+      <ImageLinks name="image" initial={category.image ? [category.image] : []} label="Linku i fotos (për kategoritë kryesore në Faqen Kryesore)" />
       <Actions {...form} back="/admin/kategorite" />
     </form>
   );
@@ -87,7 +87,7 @@ export function BrandForm({
       </label>
       <label className="flex items-center gap-2 text-sm font-medium">
         <input type="checkbox" name="isFeatured" defaultChecked={brand.isFeatured} className="size-4 accent-primary-strong" />
-        Shfaqe në ballinë
+        Shfaqe në Faqen Kryesore
       </label>
       <ImageLinks name="image" initial={brand.image ? [brand.image] : []} label="Linku i logos" />
       <Actions {...form} back="/admin/markat" />

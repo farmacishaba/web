@@ -7,7 +7,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <Link href="/" className={`inline-flex shrink-0 ${className}`}>
       <Image
         src="/logo.png"
-        alt={`${business.name} – ballina`}
+        alt={`${business.name} – Faqja Kryesore`}
         width={1330}
         height={274}
         sizes="220px"

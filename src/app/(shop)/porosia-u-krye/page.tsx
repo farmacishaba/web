@@ -28,7 +28,7 @@ async function Confirmation() {
     return (
       <div className="py-12 text-center">
         <h1 className="text-2xl font-bold">Nuk ka porosi për t&apos;u shfaqur</h1>
-        <Link href="/" className="btn btn-primary mt-6">Kthehu në ballinë</Link>
+        <Link href="/" className="btn btn-primary mt-6">Kthehu në Faqen Kryesore</Link>
       </div>
     );
   }

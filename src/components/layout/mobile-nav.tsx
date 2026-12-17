@@ -154,7 +154,7 @@ export function BottomNav() {
       aria-label="Navigimi kryesor"
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      {link("/", "Ballina", House)}
+      {link("/", "Faqja Kryesore", House)}
       <button type="button" onClick={() => setMenuOpen(true)} className={itemClass(pathname.startsWith("/kategori"))}>
         <LayoutGrid className="size-5" aria-hidden />
         Kategoritë
