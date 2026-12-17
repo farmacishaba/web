@@ -13,6 +13,7 @@ import { BusinessSchema } from "@/components/seo/business-schema";
 import { business } from "@/config/business";
 import { getBrands, getCategories, searchProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
+import { defaultCategoryPhotos } from "@/lib/home";
 import { categoryHref } from "@/lib/menu";
 import { getSettings } from "@/lib/settings";
 
@@ -136,14 +137,6 @@ const categoryStyles: Record<string, [LucideIcon, string]> = {
   farmaci: [HeartPulse, "from-teal-100 to-cyan-50"],
 };
 
-/** Fotot e ruajtura te public/kategori (Unsplash). Foto e ngarkuar nga admini ka përparësi. */
-const categoryPhotos: Record<string, { src: string; position: string }> = {
-  dermokozmetike: { src: "/kategori/dermokozmetike-hd.jpg", position: "40% 50%" },
-  "nena-dhe-femija": { src: "/kategori/nena-dhe-femija-hd.jpg", position: "70% 50%" },
-  "suplemente-vitamina": { src: "/kategori/suplemente-vitamina-hd.jpg", position: "50% 50%" },
-  farmaci: { src: "/kategori/farmaci-hd.jpg", position: "45% 50%" },
-};
-
 function MainCategories({
   categories,
 }: {
@@ -158,7 +151,7 @@ function MainCategories({
           const [Icon, gradient] = categoryStyles[category.path] ?? [Pill, "from-slate-100 to-white"];
           const photo = category.imageUrl
             ? { src: category.imageUrl, position: "50% 50%" }
-            : categoryPhotos[category.path];
+            : defaultCategoryPhotos[category.path];
           return (
             <li key={category.id}>
               <Link

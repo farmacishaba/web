@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  FolderTree, LayoutDashboard, Package, Settings, ShoppingBag, Tag,
+  FolderTree, House, LayoutDashboard, Package, Settings, ShoppingBag, Tag,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,7 @@ const links = [
   ["/admin/porosite", "Porositë", ShoppingBag],
   ["/admin/produktet", "Produktet", Package],
   ["/admin/kategorite", "Kategoritë", FolderTree],
+  ["/admin/ballina", "Faqja kryesore", House],
   ["/admin/markat", "Markat", Tag],
   ["/admin/cilesimet", "Cilësimet", Settings],
 ] as const;
