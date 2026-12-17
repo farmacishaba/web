@@ -20,6 +20,8 @@ export default async function SettingsPage() {
     social: { ...business.social, ...saved.contact?.social },
     shippingFee: saved.shipping_fee ?? business.shippingFee,
     locations: Object.values(locations).map((l) => ({ ...l, ...saved.locations?.[l.id] })),
+    hero: "", // ndryshohet te "Faqja kryesore"
+    homeCards: null,
   };
 
   return (

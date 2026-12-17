@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { business, locations, type PharmacyLocation } from "@/config/business";
+import { DEFAULT_HERO, type HomeCard } from "./home";
 import { createPublicClient } from "./supabase/public";
 
 export type StoreSettings = {
@@ -9,6 +10,10 @@ export type StoreSettings = {
   social: { facebook: string | null; instagram: string | null };
   shippingFee: number;
   locations: PharmacyLocation[];
+  /** Linku i fotos ose videos së bannerit; bosh = pa media. */
+  hero: string;
+  /** `null` = 4 kategoritë kryesore, siç janë. */
+  homeCards: HomeCard[] | null;
 };
 
 /** Vlerat e config-ut, të mbishkruara nga tabela `settings` kur ekzistojnë. */
@@ -33,5 +38,7 @@ export async function getSettings(): Promise<StoreSettings> {
       ...location,
       ...saved.locations?.[location.id],
     })),
+    hero: typeof saved.hero?.url === "string" ? saved.hero.url : DEFAULT_HERO,
+    homeCards: Array.isArray(saved.home_categories) ? saved.home_categories : null,
   };
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
-import { useId, useState } from "react";
-import { imageLinkHelp, isImageLink } from "@/lib/images";
+import { useEffect, useId, useRef, useState } from "react";
+import { imageLinkHelp, isImageLink, isMediaLink, isVideoLink, mediaLinkHelp } from "@/lib/images";
 
 /** Fotot vendosen me link Cloudinary; linket dërgohen me formularin. */
 export function ImageLinks({
@@ -10,31 +10,52 @@ export function ImageLinks({
   initial,
   multiple,
   label,
+  video,
+  onChange,
 }: {
   name: string;
   initial: string[];
   multiple?: boolean;
   label: string;
+  /** Lejon edhe video (vetëm banneri). */
+  video?: boolean;
+  onChange?: (links: string[]) => void;
 }) {
+  const accept = video ? isMediaLink : isImageLink;
+  const help = video ? mediaLinkHelp : imageLinkHelp;
   const id = useId();
   const [images, setImages] = useState(initial);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [broken, setBroken] = useState<string[]>([]);
 
+  // Njofton prindin kur ndryshojnë linket (jo në hapjen e parë).
+  const first = useRef(true);
+  const notify = useRef(onChange);
+  useEffect(() => {
+    notify.current = onChange;
+  });
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    notify.current?.(images);
+  }, [images]);
+
   /** Mund të ngjiten disa linke njëherësh, të ndara me hapësirë ose rresht. */
   function add(text: string) {
     const links = text.split(/[\s|]+/).filter(Boolean);
     if (!links.length) return;
-    const valid = links.filter(isImageLink);
+    const valid = links.filter(accept);
     if (valid.length) {
       setImages((current) =>
         multiple ? [...new Set([...current, ...valid])].slice(0, 12) : [valid[0]],
       );
     }
-    const invalid = links.filter((link) => !isImageLink(link));
+    const invalid = links.filter((link) => !accept(link));
     setDraft(invalid.join(" "));
-    setError(invalid.length ? imageLinkHelp : "");
+    setError(invalid.length ? help : "");
   }
 
   const toFront = (url: string) =>
@@ -77,18 +98,28 @@ export function ImageLinks({
         </button>
       </div>
       <p role={error ? "alert" : undefined} className={`mt-1 text-xs ${error ? "text-red-700" : "text-muted"}`}>
-        {error || "Te Cloudinary: hapni foton, “Copy URL”, dhe ngjiteni këtu."}
+        {error || `Te Cloudinary: hapni ${video ? "foton ose videon" : "foton"}, “Copy URL”, dhe ngjiteni këtu.`}
       </p>
 
       {images.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-3">
           {images.map((url, i) => (
             <li key={url} className="w-28">
-              <input type="hidden" name={name} value={url} />
+              {name && <input type="hidden" name={name} value={url} />}
               {broken.includes(url) ? (
                 <span className="grid size-28 place-items-center rounded-xl border border-red-300 bg-red-50 p-2 text-center text-[11px] text-red-800">
                   Linku nuk hap asnjë foto
                 </span>
+              ) : isVideoLink(url) ? (
+                <video
+                  src={url}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={`Video ${i + 1}`}
+                  onError={() => setBroken((b) => [...b, url])}
+                  className="size-28 rounded-xl border border-line bg-surface object-cover"
+                />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
